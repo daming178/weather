@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>天氣儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-clear-day">
+  <div class="bg-glow"></div>
+
+  <main class="app">
+    <!-- 頂部列：搜尋 + 控制 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">⛅</span>
+        <span>天氣儀表板</span>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" type="text" placeholder="輸入城市或地區，例如：Taichung、高雄、Tokyo" autocomplete="off" />
+        <button id="geoBtn" class="icon-btn" title="使用目前位置">📍</button>
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+
+      <div class="controls">
+        <div class="unit-toggle" role="group" aria-label="溫度單位">
+          <button data-unit="celsius" class="active">°C</button>
+          <button data-unit="fahrenheit">°F</button>
+        </div>
+        <button id="refreshBtn" class="icon-btn" title="立即更新">🔄</button>
+      </div>
+    </header>
+
+    <nav id="quickCities" class="chips"></nav>
+
+    <div id="status" class="status" hidden></div>
+
+    <section class="grid">
+      <!-- 目前天氣 -->
+      <article class="card hero">
+        <div class="hero-head">
+          <div>
+            <h1 id="cityName">—</h1>
+            <p id="cityMeta" class="muted">—</p>
+          </div>
+          <p id="localTime" class="local-time">—</p>
+        </div>
+        <div class="hero-body">
+          <div id="heroIcon" class="hero-icon">⛅</div>
+          <div>
+            <div class="hero-temp"><span id="curTemp">--</span><span class="unit-sym">°</span></div>
+            <p id="curDesc" class="hero-desc">—</p>
+            <p id="curRange" class="muted">—</p>
+          </div>
+        </div>
+        <p id="updatedAt" class="updated muted">—</p>
+      </article>
+
+      <!-- 指標 -->
+      <article class="card metrics">
+        <h2>今日詳情</h2>
+        <div class="metric-grid">
+          <div class="metric"><span class="m-icon">🌡️</span><span class="m-label">體感溫度</span><span id="mFeels" class="m-value">--</span></div>
+          <div class="metric"><span class="m-icon">💧</span><span class="m-label">相對濕度</span><span id="mHumidity" class="m-value">--</span></div>
+          <div class="metric"><span class="m-icon">🌬️</span><span class="m-label">風速 / 風向</span><span id="mWind" class="m-value">--</span></div>
+          <div class="metric"><span class="m-icon">🧭</span><span class="m-label">氣壓</span><span id="mPressure" class="m-value">--</span></div>
+          <div class="metric"><span class="m-icon">☂️</span><span class="m-label">降雨機率</span><span id="mRain" class="m-value">--</span></div>
+          <div class="metric"><span class="m-icon">🔆</span><span class="m-label">紫外線指數</span><span id="mUV" class="m-value">--</span></div>
+          <div class="metric"><span class="m-icon">👁️</span><span class="m-label">能見度</span><span id="mVis" class="m-value">--</span></div>
+          <div class="metric"><span class="m-icon">☁️</span><span class="m-label">雲量</span><span id="mCloud" class="m-value">--</span></div>
+        </div>
+      </article>
+
+      <!-- 空氣品質 + 日出日落 -->
+      <article class="card aqi">
+        <h2>空氣品質</h2>
+        <div class="aqi-body">
+          <div class="aqi-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" class="ring-bg" />
+              <circle id="aqiArc" cx="60" cy="60" r="50" class="ring-fg" />
+            </svg>
+            <div class="aqi-center"><span id="aqiValue">--</span><small>AQI</small></div>
+          </div>
+          <div class="aqi-info">
+            <p id="aqiLevel" class="aqi-level">—</p>
+            <p class="muted">PM2.5 <b id="pm25">--</b> μg/m³</p>
+            <p class="muted">PM10 <b id="pm10">--</b> μg/m³</p>
+          </div>
+        </div>
+        <div class="sun">
+          <div><span>🌅 日出</span><b id="sunrise">--:--</b></div>
+          <div class="sun-track"><div id="sunDot" class="sun-dot"></div></div>
+          <div><span>🌇 日落</span><b id="sunset">--:--</b></div>
+        </div>
+      </article>
+
+      <!-- 逐時預報 -->
+      <article class="card hourly">
+        <h2>未來 24 小時</h2>
+        <div class="hourly-scroll"><div id="hourlyChart"></div></div>
+      </article>
+
+      <!-- 7 日預報 -->
+      <article class="card daily">
+        <h2>7 日預報</h2>
+        <ul id="dailyList" class="daily-list"></ul>
+      </article>
+    </section>
+
+    <footer class="foot muted">
+      資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（氣象、空品、地理編碼）· 每 10 分鐘自動更新
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
